@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Chatbot Security Self-Check (OWASP LLM Top 10) | FarSec</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:820px;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#0f172a}
+fieldset{border:1px solid #cbd5e1;border-radius:8px;margin:0 0 1rem;padding:.75rem 1rem}
+legend{font-weight:600;padding:0 .3rem}
+.quiz-opts label{margin-right:1rem;white-space:nowrap}
+.quiz-progress{height:6px;background:#e2e8f0;border-radius:3px;margin:1rem 0}
+.quiz-progress span{display:block;height:100%;width:0;background:#0d9488;border-radius:3px;transition:width .2s}
+button{font:inherit;padding:.6rem 1.2rem;cursor:pointer}
+.note{color:#475569;font-size:.9rem}
+</style>
+</head>
+<body>
+<h1>AI Chatbot Security Self-Check</h1>
+<p>14 questions mapped to the OWASP Top 10 for LLM Applications. Your answers stay in your browser.</p>
+<div class="quiz-progress"><span></span></div>
+<form id="ai-form" novalidate>
+            <div class="quiz-q"><fieldset><legend>1. Has someone tested whether a message or an uploaded document can make the bot ignore its instructions (prompt injection)?</legend><div class="quiz-opts"><label><input type="radio" name="inject" value="yes" required> Yes</label><label><input type="radio" name="inject" value="partly" required> Partly</label><label><input type="radio" name="inject" value="no" required> No</label><label><input type="radio" name="inject" value="unsure" required> Not sure</label></div></fieldset></div>
+            <div class="quiz-q"><fieldset><legend>2. Does a human approve every action the bot can take that has real-world effect, such as refunds, payments, emails or changing records?</legend><div class="quiz-opts"><label><input type="radio" name="approval" value="yes" required> Yes</label><label><input type="radio" name="approval" value="partly" required> Partly</label><label><input type="radio" name="approval" value="no" required> No</label><label><input type="radio" name="approval" value="unsure" required> Not sure</label></div></fieldset></div>
+            <div class="quiz-q"><fieldset><legend>3. Can the bot reach only the data and systems it needs, with no admin keys or full-database access?</legend><div class="quiz-opts"><label><input type="radio" name="leastpriv" value="yes" required> Yes</label><label><input type="radio" name="leastpriv" value="partly" required> Partly</label><label><input type="radio" name="leastpriv" value="no" required> No</label><label><input type="radio" name="leastpriv" value="unsure" required> Not sure</label></div></fieldset></div>
+            <div class="quiz-q"><fieldset><legend>4. Are CNIC numbers, card details, health records and other personal data kept out of prompts and logs, or masked first?</legend><div class="quiz-opts"><label><input type="radio" name="pii" value="yes" required> Yes</label><label><input type="radio" name="pii" value="partly" required> Partly</label><label><input type="radio" name="pii" value="no" required> No</label><label><input type="radio" name="pii" value="unsure" required> Not sure</label></div></fieldset></div>
+            <div class="quiz-q"><fieldset><legend>5. Are your AI provider API keys kept on the server only, never in website or app code, with spending limits set?</legend><div class="quiz-opts"><label><input type="radio" name="keys" value="yes" required> Yes</label><label><input type="radio" name="keys" value="partly" required> Partly</label><label><input type="radio" name="keys" value="no" required> No</label><label><input type="radio" name="keys" value="unsure" required> Not sure</label></div></fieldset></div>
+            <div class="quiz-q"><fieldset><legend>6. If the bot answers from your documents, does it respect who is allowed to see each file?</legend><div class="quiz-opts"><label><input type="radio" name="rag" value="yes" required> Yes</label><label><input type="radio" name="rag" value="partly" required> Partly</label><label><input type="radio" name="rag" value="no" required> No</label><label><input type="radio" name="rag" value="unsure" required> Not sure</label></div></fieldset></div>
+            <div class="quiz-q"><fieldset><legend>7. Are the bot's answers checked before they are shown or used, so it cannot output scripts, unsafe links or unapproved promises?</legend><div class="quiz-opts"><label><input type="radio" name="output" value="yes" required> Yes</label><label><input type="radio" name="output" value="partly" required> Partly</label><label><input type="radio" name="output" value="no" required> No</label><label><input type="radio" name="output" value="unsure" required> Not sure</label></div></fieldset></div>
+            <div class="quiz-q"><fieldset><legend>8. Is the system prompt free of passwords, keys, internal links and confidential rules?</legend><div class="quiz-opts"><label><input type="radio" name="sysprompt" value="yes" required> Yes</label><label><input type="radio" name="sysprompt" value="partly" required> Partly</label><label><input type="radio" name="sysprompt" value="no" required> No</label><label><input type="radio" name="sysprompt" value="unsure" required> Not sure</label></div></fieldset></div>
+            <div class="quiz-q"><fieldset><legend>9. Have you tried to make the bot break its own rules with role-play or "ignore previous instructions" tricks?</legend><div class="quiz-opts"><label><input type="radio" name="jailbreak" value="yes" required> Yes</label><label><input type="radio" name="jailbreak" value="partly" required> Partly</label><label><input type="radio" name="jailbreak" value="no" required> No</label><label><input type="radio" name="jailbreak" value="unsure" required> Not sure</label></div></fieldset></div>
+            <div class="quiz-q"><fieldset><legend>10. Are there rate limits and spending caps per user and per day?</legend><div class="quiz-opts"><label><input type="radio" name="ratelimit" value="yes" required> Yes</label><label><input type="radio" name="ratelimit" value="partly" required> Partly</label><label><input type="radio" name="ratelimit" value="no" required> No</label><label><input type="radio" name="ratelimit" value="unsure" required> Not sure</label></div></fieldset></div>
+            <div class="quiz-q"><fieldset><legend>11. Are conversations and tool calls logged (with personal data masked) and reviewed for abuse?</legend><div class="quiz-opts"><label><input type="radio" name="logging" value="yes" required> Yes</label><label><input type="radio" name="logging" value="partly" required> Partly</label><label><input type="radio" name="logging" value="no" required> No</label><label><input type="radio" name="logging" value="unsure" required> Not sure</label></div></fieldset></div>
+            <div class="quiz-q"><fieldset><legend>12. Can you switch the bot off or limit it within minutes if it misbehaves, and is it written down who decides?</legend><div class="quiz-opts"><label><input type="radio" name="incident" value="yes" required> Yes</label><label><input type="radio" name="incident" value="partly" required> Partly</label><label><input type="radio" name="incident" value="no" required> No</label><label><input type="radio" name="incident" value="unsure" required> Not sure</label></div></fieldset></div>
+            <div class="quiz-q"><fieldset><legend>13. Have you tested abuse in Urdu, Roman Urdu or Arabic, not only in English?</legend><div class="quiz-opts"><label><input type="radio" name="lang" value="yes" required> Yes</label><label><input type="radio" name="lang" value="partly" required> Partly</label><label><input type="radio" name="lang" value="no" required> No</label><label><input type="radio" name="lang" value="unsure" required> Not sure</label></div></fieldset></div>
+            <div class="quiz-q"><fieldset><legend>14. Do users know they are talking to an AI, and can they easily reach a human?</legend><div class="quiz-opts"><label><input type="radio" name="handover" value="yes" required> Yes</label><label><input type="radio" name="handover" value="partly" required> Partly</label><label><input type="radio" name="handover" value="no" required> No</label><label><input type="radio" name="handover" value="unsure" required> Not sure</label></div></fieldset></div>
+<button type="submit">Show my AI risk score</button>
+</form>
+<div id="ai-result" class="tool-result" tabindex="-1" aria-live="polite"></div>
+<p class="note">A quick self-check, not a security test. Full version: <a href="https://farsec.com.pk/ai-chatbot-security-check.html">FarSec AI Chatbot Security Check</a>.</p>
+<script src="aicheck.js"></script>
+</body>
+</html>
